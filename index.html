@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಅಭಿವೃದ್ಧಿ ಪಥ — ಇಂದಿನ ಸುದ್ದಿ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Kannada:ital@0;1&family=Noto+Sans+Kannada:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17;
+    --paper:#e7dfc8;
+    --paper-card:#f2ecdb;
+    --maroon:#7a2331;
+    --maroon-deep:#5c1622;
+    --gold:#b8863b;
+    --teal:#234b43;
+    --rule:#c9bd9a;
+    --muted:#5c574a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans Kannada','Baskervville',serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+
+  /* ---------- Utility bar ---------- */
+  .utility-bar{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.02em;
+  }
+  .utility-bar .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:7px; padding-bottom:7px; flex-wrap:wrap; gap:6px;
+    opacity:0.92;
+  }
+  .utility-bar span{opacity:0.85;}
+  .utility-bar .divider{opacity:0.4; margin:0 10px;}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    background:var(--paper);
+    text-align:center;
+    padding:34px 20px 18px;
+    border-bottom:3px solid var(--ink);
+    position:relative;
+  }
+  .masthead .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.28em;
+    color:var(--maroon-deep);
+    text-transform:uppercase;
+    margin-bottom:10px;
+    opacity:0;
+    animation: fadeUp 0.7s ease-out 0.1s forwards;
+  }
+  .nameplate{
+    font-family:'Tiro Kannada', serif;
+    font-size:clamp(48px, 9vw, 92px);
+    line-height:1;
+    color:var(--maroon);
+    margin:0;
+    letter-spacing:0.01em;
+    opacity:0;
+    animation: fadeUp 0.8s ease-out 0.25s forwards;
+  }
+  .tagline{
+    font-family:'Tiro Kannada', serif;
+    font-style:italic;
+    color:var(--muted);
+    font-size:15px;
+    margin-top:8px;
+    opacity:0;
+    animation: fadeUp 0.8s ease-out 0.4s forwards;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .ink-rule{
+    width:100%; height:6px; margin-top:18px;
+    background:
+      repeating-linear-gradient(90deg, var(--gold) 0 26px, transparent 26px 34px);
+    opacity:0.75;
+  }
+
+  /* ---------- Panchanga ribbon (signature element) ---------- */
+  .panchanga{
+    background:var(--maroon);
+    color:#f2ecdb;
+    overflow:hidden;
+    border-bottom:1px solid var(--maroon-deep);
+  }
+  .panchanga-track{
+    display:flex;
+    width:max-content;
+    animation: scroll-left 32s linear infinite;
+  }
+  .panchanga:hover .panchanga-track{ animation-play-state:paused; }
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .panchanga-item{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    padding:9px 26px;
+    white-space:nowrap;
+    border-right:1px solid rgba(242,236,219,0.25);
+  }
+  .panchanga-item b{
+    font-family:'Noto Sans Kannada',sans-serif;
+    font-weight:600;
+    color:var(--gold);
+  }
+
+  /* ---------- Nav ---------- */
+  nav.primary{
+    background:var(--paper-card);
+    border-bottom:1px solid var(--rule);
+    position:sticky; top:0; z-index:20;
+  }
+  nav.primary ul{
+    list-style:none; display:flex; gap:2px;
+    margin:0; padding:0; overflow-x:auto;
+  }
+  nav.primary a{
+    display:block;
+    padding:13px 16px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink);
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav.primary a:hover, nav.primary a:focus-visible{
+    color:var(--maroon);
+    border-bottom-color:var(--maroon);
+    outline:none;
+  }
+  nav.primary a.active{
+    color:var(--maroon);
+    border-bottom-color:var(--gold);
+  }
+
+  /* ---------- Layout ---------- */
+  main{padding:32px 0 10px;}
+  .front-grid{
+    display:grid;
+    grid-template-columns: 2.1fr 1fr;
+    gap:34px;
+  }
+  .section-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--teal);
+    border-bottom:1.5px solid var(--teal);
+    padding-bottom:6px;
+    margin-bottom:16px;
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+
+  /* Lead story */
+  .lead-story .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.1em; color:var(--maroon);
+    font-weight:500; margin-bottom:8px; display:block;
+  }
+  .lead-story h1{
+    font-family:'Tiro Kannada', serif;
+    font-size:clamp(28px, 3.6vw, 42px);
+    line-height:1.18;
+    margin:0 0 14px;
+  }
+  .lead-story h1 a:hover{ color:var(--maroon); }
+  .lead-image{
+    width:100%; aspect-ratio:16/9;
+    background:
+      linear-gradient(135deg, #cbb98a 0%, #a98c58 45%, #6f5636 100%);
+    border:1px solid var(--ink);
+    margin-bottom:16px;
+    position:relative;
+    overflow:hidden;
+  }
+  .lead-image::after{
+    content:"ಚಿತ್ರ: ಸಿಬ್ಬಂದಿ ವರದಿಗಾರ";
+    position:absolute; bottom:8px; left:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; color:#f2ecdb; opacity:0.85;
+  }
+  .lead-story .deck{
+    font-family:'Baskervville', serif;
+    font-size:17px; line-height:1.65;
+    color:#333;
+    column-count:1;
+  }
+  .lead-story .byline{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; color:var(--muted);
+    margin-top:14px; padding-top:12px;
+    border-top:1px solid var(--rule);
+  }
+
+  .secondary-grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:24px; margin-top:30px;
+  }
+  .story-card h3{
+    font-family:'Tiro Kannada', serif;
+    font-size:21px; line-height:1.28; margin:0 0 8px;
+  }
+  .story-card h3 a:hover{ color:var(--maroon); }
+  .story-card p{
+    font-size:14.5px; line-height:1.6; color:#3d3a33; margin:0;
+  }
+  .story-card .kicker-sm{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px; letter-spacing:0.1em;
+    color:var(--teal); font-weight:600; margin-bottom:6px; display:block;
+  }
+
+  /* Sidebar */
+  .sidebar-card{
+    background:var(--paper-card);
+    border:1px solid var(--rule);
+    padding:20px;
+    margin-bottom:24px;
+  }
+  .top-list{list-style:none; margin:0; padding:0;}
+  .top-list li{
+    display:flex; gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+  }
+  .top-list li:last-child{border-bottom:none; padding-bottom:0;}
+  .top-list li:first-child{padding-top:0;}
+  .top-list .num{
+    font-family:'Tiro Kannada', serif;
+    font-size:24px; color:var(--gold); line-height:1; flex-shrink:0;
+  }
+  .top-list a{
+    font-size:14.5px; line-height:1.45; font-weight:500;
+  }
+  .top-list a:hover{ color:var(--maroon); }
+
+  .weather-card{
+    background:var(--teal); color:var(--paper-card);
+    padding:20px;
+  }
+  .weather-card .section-label{ color:var(--paper-card); border-color:rgba(242,236,219,0.4);}
+  .weather-temp{
+    font-family:'Tiro Kannada', serif;
+    font-size:44px; line-height:1;
+  }
+  .weather-card p{ font-size:13.5px; margin:6px 0 0; opacity:0.9;}
+
+  /* Section bands */
+  .band{
+    margin-top:44px; padding-top:8px;
+    border-top:3px double var(--ink);
+  }
+  .band-grid{
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:24px; margin-top:16px;
+  }
+  .mini-card{
+    border-bottom:1px solid var(--rule);
+    padding-bottom:16px;
+  }
+  .mini-card .thumb{
+    width:100%; aspect-ratio:4/3;
+    background:linear-gradient(135deg, #8fa89f, var(--teal));
+    margin-bottom:10px;
+  }
+  .mini-card h4{
+    font-family:'Tiro Kannada', serif;
+    font-size:17px; line-height:1.3; margin:0 0 6px;
+  }
+  .mini-card h4 a:hover{ color:var(--maroon); }
+  .mini-card p{ font-size:13px; color:var(--muted); margin:0; }
+
+  /* Footer */
+  footer{
+    margin-top:60px;
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .footer-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:32px;
+    padding:40px 0;
+  }
+  footer h5{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--gold); margin:0 0 14px;
+  }
+  footer .brand{
+    font-family:'Tiro Kannada', serif;
+    font-size:26px; color:var(--paper);
+  }
+  footer p{ font-size:13px; color:#c9c3b0; line-height:1.6; }
+  footer ul{ list-style:none; margin:0; padding:0; }
+  footer li{ margin-bottom:9px; }
+  footer a{ font-size:13.5px; color:#e7dfc8; opacity:0.85; }
+  footer a:hover{ opacity:1; color:var(--gold); }
+  .footer-bottom{
+    border-top:1px solid rgba(231,223,200,0.15);
+    padding:16px 0; text-align:center;
+    font-family:'JetBrains Mono',monospace; font-size:11.5px;
+    color:#a39d89;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px){
+    .front-grid{ grid-template-columns:1fr; }
+    .band-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 520px){
+    .secondary-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .utility-bar .wrap{ font-size:10.5px; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--maroon); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="utility-bar">
+    <div class="wrap">
+      <div><span id="today-date">ಗುರುವಾರ, ಜುಲೈ 2, 2026</span><span class="divider">|</span><span>ಆವೃತ್ತಿ: ಬೆಂಗಳೂರು</span></div>
+      <div><span>26°C, ತಿಳಿ ಮೋಡ</span><span class="divider">|</span><span>ಇ-ಪೇಪರ್</span><span class="divider">|</span><span>ಚಂದಾದಾರರಾಗಿ</span></div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="eyebrow">ಕರ್ನಾಟಕದ ಧ್ವನಿ • ಸ್ಥಾಪನೆ ಜುಲೈ 5, 2026</div>
+    <h1 class="nameplate">ಅಭಿವೃದ್ಧಿ ಪಥ</h1>
+    <p class="tagline">ಸತ್ಯದ ಪರವಾಗಿ, ಜನರ ಜೊತೆಗೆ</p>
+    <div class="ink-rule"></div>
+  </header>
+
+  <div class="panchanga" aria-label="ಇಂದಿನ ಪಂಚಾಂಗ">
+    <div class="panchanga-track">
+      <div class="panchanga-item"><b>ತಿಥಿ:</b> ಶುಕ್ಲ ಪಂಚಮಿ</div>
+      <div class="panchanga-item"><b>ನಕ್ಷತ್ರ:</b> ರೋಹಿಣಿ</div>
+      <div class="panchanga-item"><b>ರಾಹುಕಾಲ:</b> ಬೆ. 10:30 – 12:00</div>
+      <div class="panchanga-item"><b>ಸೂರ್ಯೋದಯ:</b> 6:02 AM</div>
+      <div class="panchanga-item"><b>ಸೂರ್ಯಾಸ್ತ:</b> 6:48 PM</div>
+      <div class="panchanga-item"><b>ಚಂದ್ರ ರಾಶಿ:</b> ವೃಷಭ</div>
+      <div class="panchanga-item"><b>ಯೋಗ:</b> ಸಿದ್ಧಿ</div>
+      <!-- duplicate for seamless loop -->
+      <div class="panchanga-item"><b>ತಿಥಿ:</b> ಶುಕ್ಲ ಪಂಚಮಿ</div>
+      <div class="panchanga-item"><b>ನಕ್ಷತ್ರ:</b> ರೋಹಿಣಿ</div>
+      <div class="panchanga-item"><b>ರಾಹುಕಾಲ:</b> ಬೆ. 10:30 – 12:00</div>
+      <div class="panchanga-item"><b>ಸೂರ್ಯೋದಯ:</b> 6:02 AM</div>
+      <div class="panchanga-item"><b>ಸೂರ್ಯಾಸ್ತ:</b> 6:48 PM</div>
+      <div class="panchanga-item"><b>ಚಂದ್ರ ರಾಶಿ:</b> ವೃಷಭ</div>
+      <div class="panchanga-item"><b>ಯೋಗ:</b> ಸಿದ್ಧಿ</div>
+    </div>
+  </div>
+
+  <nav class="primary">
+    <div class="wrap">
+      <ul>
+        <li><a href="#" class="active">ಮುಖಪುಟ</a></li>
+        <li><a href="#">ರಾಜ್ಯ</a></li>
+        <li><a href="#">ರಾಷ್ಟ್ರ</a></li>
+        <li><a href="#">ವಿದೇಶ</a></li>
+        <li><a href="#">ಸಿನಿಮಾ</a></li>
+        <li><a href="#">ಕ್ರೀಡೆ</a></li>
+        <li><a href="#">ವ್ಯಾಪಾರ</a></li>
+        <li><a href="#">ಅಂಕಣ</a></li>
+        <li><a href="#">ಜೀವನಶೈಲಿ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="front-grid">
+      <!-- Left: lead + secondary -->
+      <div>
+        <article class="lead-story">
+          <span class="kicker">ಮುಖ್ಯ ಸುದ್ದಿ • ರಾಜ್ಯ</span>
+          <h1><a href="#">ಬೆಂಗಳೂರಿನಲ್ಲಿ ಹೊಸ ಮೆಟ್ರೋ ಮಾರ್ಗ ಲೋಕಾರ್ಪಣೆ; ದಿನನಿತ್ಯ ಪ್ರಯಾಣಿಕರಿಗೆ ಬಿಗ್ ರಿಲೀಫ್</a></h1>
+          <div class="lead-image"></div>
+          <p class="deck">ನಗರದ ಪೂರ್ವ-ಪಶ್ಚಿಮ ಕಾರಿಡಾರ್‌ನಲ್ಲಿ ಸಂಚಾರ ದಟ್ಟಣೆ ತಗ್ಗಿಸುವ ಗುರಿಯೊಂದಿಗೆ ಆರಂಭವಾದ ಈ ಮಾರ್ಗ, ಸುಮಾರು ಎಂಟು ಲಕ್ಷ ಮಂದಿಗೆ ನಿತ್ಯ ಪ್ರಯಾಣದ ಸಮಯ ಉಳಿಸಲಿದೆ ಎಂದು ಅಧಿಕಾರಿಗಳು ತಿಳಿಸಿದ್ದಾರೆ. ಮೊದಲ ದಿನವೇ ನಿಲ್ದಾಣಗಳಲ್ಲಿ ಜನಸಂದಣಿ ಕಂಡುಬಂತು.</p>
+          <div class="byline">ವರದಿ: ಸಿಬ್ಬಂದಿ ವರದಿಗಾರ, ಬೆಂಗಳೂರು — 6 ನಿಮಿಷ ಓದು</div>
+        </article>
+
+        <div class="secondary-grid">
+          <article class="story-card">
+            <span class="kicker-sm">ಸಿನಿಮಾ</span>
+            <h3><a href="#">ಹೊಸ ಕನ್ನಡ ಚಿತ್ರಕ್ಕೆ ಶತದಿನೋತ್ಸವ ಸಂಭ್ರಮ</a></h3>
+            <p>ಗ್ರಾಮೀಣ ಹಿನ್ನೆಲೆಯ ಕಥೆ ಹೊಂದಿರುವ ಈ ಚಿತ್ರ ನಿರೀಕ್ಷೆ ಮೀರಿ ಗಲ್ಲಾಪೆಟ್ಟಿಗೆಯಲ್ಲಿ ಯಶಸ್ಸು ಕಂಡಿದ್ದು, ನೂರು ದಿನ ಪೂರೈಸಿದ ಸಂಭ್ರಮ ಆಚರಿಸಲಾಯಿತು.</p>
+          </article>
+          <article class="story-card">
+            <span class="kicker-sm">ಕ್ರೀಡೆ</span>
+            <h3><a href="#">ರಾಜ್ಯ ಕ್ರಿಕೆಟ್ ತಂಡಕ್ಕೆ ರೋಚಕ ಗೆಲುವು</a></h3>
+            <p>ಕೊನೆಯ ಓವರ್‌ನಲ್ಲಿ ಎರಡು ವಿಕೆಟ್ ಬಾಕಿ ಇರುವಾಗ ಗೆಲುವು ಸಾಧಿಸಿದ ತಂಡ, ರಾಜ್ಯ ಚಾಂಪಿಯನ್‌ಶಿಪ್‌ ಸೆಮಿಫೈನಲ್‌ಗೆ ಲಗ್ಗೆ ಇಟ್ಟಿದೆ.</p>
+          </article>
+          <article class="story-card">
+            <span class="kicker-sm">ವ್ಯಾಪಾರ</span>
+            <h3><a href="#">ಕಾಫಿ ಬೆಲೆ ಏರಿಕೆ: ರೈತರ ಮೊಗದಲ್ಲಿ ಮಂದಹಾಸ</a></h3>
+            <p>ಅಂತಾರಾಷ್ಟ್ರೀಯ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಬೇಡಿಕೆ ಹೆಚ್ಚಿದ ಪರಿಣಾಮ ಕೊಡಗು, ಚಿಕ್ಕಮಗಳೂರು ಭಾಗದ ಬೆಳೆಗಾರರಿಗೆ ಉತ್ತಮ ಬೆಲೆ ಸಿಗುತ್ತಿದೆ.</p>
+          </article>
+          <article class="story-card">
+            <span class="kicker-sm">ರಾಜ್ಯ</span>
+            <h3><a href="#">ಶಾಲಾ ಮಕ್ಕಳಿಗೆ ಉಚಿತ ಪಠ್ಯಪುಸ್ತಕ ವಿತರಣೆ ಆರಂಭ</a></h3>
+            <p>ಹೊಸ ಶೈಕ್ಷಣಿಕ ವರ್ಷಕ್ಕೂ ಮುನ್ನವೇ ಪುಸ್ತಕ ವಿತರಣೆ ಪೂರ್ಣಗೊಳಿಸುವ ಗುರಿಯೊಂದಿಗೆ ಇಲಾಖೆ ಕಾರ್ಯಪ್ರವೃತ್ತವಾಗಿದೆ.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Right: sidebar -->
+      <aside>
+        <div class="sidebar-card">
+          <div class="section-label">ಟಾಪ್ ಸುದ್ದಿ</div>
+          <ul class="top-list">
+            <li><span class="num">01</span><a href="#">ರಾಜಧಾನಿಯಲ್ಲಿ ಇಂದಿನಿಂದ ಪುಸ್ತಕ ಮೇಳ ಆರಂಭ</a></li>
+            <li><span class="num">02</span><a href="#">ಜಲಾಶಯಗಳ ನೀರಿನ ಮಟ್ಟದಲ್ಲಿ ಏರಿಕೆ</a></li>
+            <li><span class="num">03</span><a href="#">ರಾಜ್ಯ ಬಜೆಟ್ ಅಧಿವೇಶನ ದಿನಾಂಕ ಪ್ರಕಟ</a></li>
+            <li><span class="num">04</span><a href="#">ಹೊಸ ಬಸ್ ಮಾರ್ಗ: ಗ್ರಾಮೀಣ ಭಾಗಕ್ಕೆ ಸಂಪರ್ಕ</a></li>
+            <li><span class="num">05</span><a href="#">ಯುವ ಸಾಧಕಿಗೆ ರಾಷ್ಟ್ರ ಪ್ರಶಸ್ತಿ ಗೌರವ</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card weather-card">
+          <div class="section-label">ಬೆಂಗಳೂರು ಹವಾಮಾನ</div>
+          <div class="weather-temp">26°C</div>
+          <p>ತಿಳಿ ಮೋಡ • ಗರಿಷ್ಠ 29° / ಕನಿಷ್ಠ 20°</p>
+          <p>ನಾಳೆ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆ — ಛತ್ರಿ ಜೊತೆಗಿರಲಿ.</p>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="section-label">ಇಂದಿನ ಪದಬಂಧ</div>
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.6; margin:0 0 12px;">ಪ್ರತಿ ದಿನ ಹೊಸ ಸವಾಲು. ಇಂದಿನ ಪದಬಂಧ ಬಿಡಿಸಿ ಬಹುಮಾನ ಗೆಲ್ಲಿರಿ.</p>
+          <a href="#" style="font-size:13.5px; font-weight:600; color:var(--maroon);">ಪದಬಂಧ ಬಿಡಿಸಿ →</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Cinema band -->
+    <section class="band">
+      <div class="section-label">ಸಿನಿಮಾ <a href="#" style="font-weight:600; font-size:11px;">ಇನ್ನಷ್ಟು →</a></div>
+      <div class="band-grid">
+        <div class="mini-card">
+          <div class="thumb"></div>
+          <h4><a href="#">ಮುಂದಿನ ವಾರ ತೆರೆಗೆ ಬರಲಿದೆ ಬಹುನಿರೀಕ್ಷಿತ ಚಿತ್ರ</a></h4>
+          <p>ಟ್ರೇಲರ್‌ಗೆ ಈಗಾಗಲೇ ಒಂದು ಕೋಟಿಗೂ ಹೆಚ್ಚು ವೀಕ್ಷಣೆ.</p>
+        </div>
+        <div class="mini-card">
+          <div class="thumb"></div>
+          <h4><a href="#">ಹಿನ್ನೆಲೆ ಗಾಯಕಿಗೆ ರಾಜ್ಯ ಪ್ರಶಸ್ತಿ</a></h4>
+          <p>ಮೂರು ದಶಕಗಳ ಸಂಗೀತ ಸೇವೆಗೆ ಗೌರವ ಸಂದಿದೆ.</p>
+        </div>
+        <div class="mini-card">
+          <div class="thumb"></div>
+          <h4><a href="#">ಚಿತ್ರೀಕರಣ ಪೂರ್ಣ: ಶೀಘ್ರ ಪೋಸ್ಟರ್ ಬಿಡುಗಡೆ</a></h4>
+          <p>ಕೊಡಗು ಮತ್ತು ಹಂಪಿಯಲ್ಲಿ ಬಹುಪಾಲು ಚಿತ್ರೀಕರಣ ನಡೆದಿದೆ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sports band -->
+    <section class="band">
+      <div class="section-label">ಕ್ರೀಡೆ <a href="#" style="font-weight:600; font-size:11px;">ಇನ್ನಷ್ಟು →</a></div>
+      <div class="band-grid">
+        <div class="mini-card">
+          <div class="thumb" style="background:linear-gradient(135deg,#c9a15e,var(--maroon));"></div>
+          <h4><a href="#">ಜಿಲ್ಲಾ ಮಟ್ಟದ ಕಬಡ್ಡಿ ಟೂರ್ನಿ ಆರಂಭ</a></h4>
+          <p>32 ತಂಡಗಳ ಪೈಪೋಟಿ; ಫೈನಲ್ ಮುಂದಿನ ಭಾನುವಾರ.</p>
+        </div>
+        <div class="mini-card">
+          <div class="thumb" style="background:linear-gradient(135deg,#c9a15e,var(--maroon));"></div>
+          <h4><a href="#">ಅಥ್ಲೀಟ್‌ಗೆ ರಾಷ್ಟ್ರೀಯ ದಾಖಲೆ</a></h4>
+          <p>400 ಮೀಟರ್ ಓಟದಲ್ಲಿ ಹೊಸ ದಾಖಲೆ ನಿರ್ಮಿಸಿದ ಯುವ ಓಟಗಾರ್ತಿ.</p>
+        </div>
+        <div class="mini-card">
+          <div class="thumb" style="background:linear-gradient(135deg,#c9a15e,var(--maroon));"></div>
+          <h4><a href="#">ಶಾಲಾ ಕ್ರೀಡಾಕೂಟಕ್ಕೆ ಅದ್ದೂರಿ ಚಾಲನೆ</a></h4>
+          <p>ಎರಡು ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು ವಿದ್ಯಾರ್ಥಿಗಳ ಭಾಗಿ.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand">ಅಭಿವೃದ್ಧಿ ಪಥ</div>
+        <p style="margin-top:10px;">ಕರ್ನಾಟಕದ ಮನೆ ಮನೆ ತಲುಪುವ ವಿಶ್ವಾಸಾರ್ಹ ಸುದ್ದಿ ಮಾಧ್ಯಮ. ರಾಜ್ಯ, ರಾಷ್ಟ್ರ ಮತ್ತು ಜಗತ್ತಿನ ಆಗುಹೋಗುಗಳನ್ನು ಸರಳ ಕನ್ನಡದಲ್ಲಿ ನಿಮಗೆ ತಲುಪಿಸುತ್ತೇವೆ.</p>
+      </div>
+      <div>
+        <h5>ವಿಭಾಗಗಳು</h5>
+        <ul>
+          <li><a href="#">ರಾಜ್ಯ</a></li>
+          <li><a href="#">ರಾಷ್ಟ್ರ</a></li>
+          <li><a href="#">ಸಿನಿಮಾ</a></li>
+          <li><a href="#">ಕ್ರೀಡೆ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>ಪತ್ರಿಕೆ</h5>
+        <ul>
+          <li><a href="#">ನಮ್ಮ ಬಗ್ಗೆ</a></li>
+          <li><a href="#">ಇ-ಪೇಪರ್</a></li>
+          <li><a href="#">ಜಾಹೀರಾತು</a></li>
+          <li><a href="#">ಸಂಪರ್ಕಿಸಿ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>ಸಂಪರ್ಕದಲ್ಲಿರಿ</h5>
+        <ul>
+          <li><a href="#">ಫೇಸ್‌ಬುಕ್</a></li>
+          <li><a href="#">ಎಕ್ಸ್ (ಟ್ವಿಟರ್)</a></li>
+          <li><a href="#">ಇನ್‌ಸ್ಟಾಗ್ರಾಂ</a></li>
+          <li><a href="#">ಯೂಟ್ಯೂಬ್</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ಅಭಿವೃದ್ಧಿ ಪಥ. ಎಲ್ಲ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</div>
+  </footer>
+
+</body>
+</html>
